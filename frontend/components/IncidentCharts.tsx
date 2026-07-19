@@ -28,14 +28,22 @@ interface IncidentChartsProps {
 }
 
 export default function IncidentCharts({ incidents = [] }: IncidentChartsProps) {
+  console.log(incidents);
   // 1. Live Data Processing
-  const highCount = incidents.filter(i => i.priority === 'HIGH').length;
-  const medCount = incidents.filter(i => i.priority === 'MEDIUM').length;
-  const lowCount = incidents.filter(i => i.priority === 'LOW').length;
+const highCount = incidents.filter(
+  i => i.priority?.toUpperCase() === 'HIGH'
+).length;
 
+const medCount = incidents.filter(
+  i => i.priority?.toUpperCase() === 'MEDIUM'
+).length;
+
+const lowCount = incidents.filter(
+  i => i.priority?.toUpperCase() === 'LOW'
+).length;
   const categories: { [key: string]: number } = {};
   incidents.forEach(i => {
-    const cls = i.damage_classification || 'Other';
+const cls = i.incident_type || i.damage_classification || 'Other';
     const shortCls = cls.length > 20 ? cls.substring(0, 17) + '...' : cls;
     categories[shortCls] = (categories[shortCls] || 0) + 1;
   });
@@ -83,7 +91,11 @@ export default function IncidentCharts({ incidents = [] }: IncidentChartsProps) 
       <div className="bg-[#0f172a] border border-[#1e293b] p-5 rounded-lg h-[300px]">
         <h4 className="text-[#06b6d4] mt-0 mb-3 text-sm tracking-wider uppercase font-semibold">INCIDENT CLASSIFICATION MATRIX</h4>
         <div className="h-[230px]">
-          <Bar data={barData} options={chartOptions} />
+          <Bar
+ key={JSON.stringify(barData)}
+ data={barData}
+ options={chartOptions}
+/>
         </div>
       </div>
 
@@ -91,7 +103,9 @@ export default function IncidentCharts({ incidents = [] }: IncidentChartsProps) 
       <div className="bg-[#0f172a] border border-[#1e293b] p-5 rounded-lg h-[300px]">
         <h4 className="text-[#06b6d4] mt-0 mb-3 text-sm tracking-wider uppercase font-semibold">SEVERITY DISTRIBUTION MATRIX</h4>
         <div className="h-[230px] flex justify-center">
-          <Pie data={pieData} options={{ responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#e2e8f0' } } } }} />
+          <Pie
+ key={JSON.stringify(pieData)}
+ data={pieData} options={{ responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#e2e8f0' } } } }} />
         </div>
       </div>
     </div>

@@ -1,0 +1,20 @@
+# Environment files
+.env
+*.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Database
+*.db
+
+# Next.js
+.next/
+node_modules/
+
+# Build
+dist/
+build/
+

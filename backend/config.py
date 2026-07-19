@@ -1,14 +1,40 @@
 import os
 from dotenv import load_dotenv
 
-# Yeh automatic background me aapke root ki .env file ko system path par append karega
 load_dotenv()
 
 class Settings:
-    PROJECT_NAME: str = "AI Infrastructure Damage Command Dashboard"
-    
-    # Agar .env me ye variables milenge toh wahan se load honge, nahi toh fallback default text pick hoga
-    DATABASE_URL: str = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/disaster_db")
-    GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
+    PROJECT_NAME = "AI Infrastructure Damage Command Dashboard"
+
+    DATABASE_URL = os.getenv(
+        "DATABASE_URL",
+        "sqlite:///./disaster_db.db"
+    )
+
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+
+    GNANI_API_KEY = os.getenv("GNANI_API_KEY", "").strip()
+
+    GNANI_BASE_URL = os.getenv(
+        "GNANI_BASE_URL",
+        "https://api.gnani.ai"
+    )
+
+    GNANI_TIMEOUT = int(
+        os.getenv("GNANI_TIMEOUT", "30")
+    )
+
+    GNANI_LANGUAGE = os.getenv(
+        "GNANI_LANGUAGE",
+        "en-IN"
+    )
+
+    GNANI_ENABLE = (
+        os.getenv("GNANI_ENABLE", "true").lower() == "true"
+    )
+
+    GNANI_MAX_RETRIES = int(
+        os.getenv("GNANI_MAX_RETRIES", "3")
+    )
 
 settings = Settings()
