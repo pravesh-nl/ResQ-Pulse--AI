@@ -1,229 +1,267 @@
 # 🚨 ResQ Pulse AI
 
-> **AI-powered Disaster Intelligence Platform for Faster Rescue Operations**
+## AI-Powered Emergency Response & Disaster Management Platform
 
-ResQ Pulse AI is an AI-powered disaster response platform designed to help emergency responders verify, prioritize, and coordinate disaster incidents in real time. Using multimodal AI, the platform analyzes text, images, and voice reports to identify disaster severity, detect duplicate or fake reports, and generate intelligent rescue priority scores for faster emergency response.
+ResQ Pulse AI is an intelligent emergency management system designed to assist citizens, authorities, and rescue teams during disaster situations. It combines AI-powered analysis, real-time incident tracking, and smart classification to improve emergency response efficiency.
 
----
-
-## 🌍 Problem Statement
-
-India frequently experiences floods, cyclones, landslides, earthquakes, and urban disasters where thousands of emergency requests are generated within minutes.
-
-Current emergency response systems rely heavily on manual verification and fragmented communication, resulting in:
-
-- Delayed rescue operations
-- Duplicate emergency reports
-- Fake reports consuming resources
-- Poor prioritization of critical incidents
-- Inefficient resource allocation
-
----
-
-# 💡 Our Solution
-
-ResQ Pulse AI leverages Artificial Intelligence to automate disaster report verification and prioritization.
-
-The platform enables emergency responders to:
-
-- Analyze text, images, and voice reports
-- Detect fake and duplicate reports
-- Assess disaster severity
-- Generate Rescue Priority Scores
-- Monitor incidents through a live dashboard
-- Identify nearby rescue teams
-- Improve emergency response time
+The platform helps in reporting emergencies, analyzing incident severity, classifying disaster types, and providing a centralized dashboard for monitoring rescue operations.
 
 ---
 
 # ✨ Features
 
-- 📷 AI Image Analysis
-- 🎤 Voice-to-Text Reporting
-- 🧠 Disaster Severity Classification
-- 🚫 Fake Report Detection
-- 🔄 Duplicate Report Detection
-- 🚑 Rescue Priority Score
-- 📊 Live Emergency Dashboard
-- 🗺 Interactive Disaster Map
-- 🌐 Multilingual Support
-- ⚡ Real-time Updates
+## 🆘 Emergency Reporting System
+- Citizens can submit emergency reports.
+- Captures incident details for faster response.
+- Centralized storage of emergency records.
+
+## 🤖 AI-Based Incident Analysis
+- Automatically analyzes emergency information.
+- Classifies incidents based on damage and impact.
+- Helps prioritize rescue operations.
+
+## 📊 Real-Time Analytics Dashboard
+- Live emergency monitoring.
+- Incident Classification Matrix.
+- Severity Distribution Matrix.
+- Priority-based incident analysis.
+
+## 🚨 Priority Management
+- Categorizes emergencies into:
+  - HIGH
+  - MEDIUM
+  - LOW
+
+This helps response teams focus on critical situations first.
+
+## 🌐 Multi-Language Support
+- Translation support for better accessibility.
+- Designed to help users from different regions.
+
+## 🎙️ AI Voice Assistance
+- Voice-based emergency interaction support.
+- Improves accessibility during stressful situations.
 
 ---
 
-# 🧠 Technology Stack
+# 🏗️ System Architecture
+
+```
+Citizen
+   |
+   ↓
+Emergency Report
+   |
+   ↓
+FastAPI Backend
+   |
+   ├── AI Processing Engine
+   |
+   ├── Database
+   |
+   ↓
+Next.js Dashboard
+   |
+   ↓
+Rescue Monitoring & Analytics
+```
+
+---
+
+# 🛠️ Tech Stack
 
 ## Frontend
-
 - Next.js
 - React
-- Tailwind CSS
 - TypeScript
+- Tailwind CSS
+- Chart.js
 
 ## Backend
-
-- FastAPI
 - Python
+- FastAPI
+- REST APIs
 
-## AI
-
-- Google Gemini API
-- Whisper
-- NLP
-- Computer Vision
+## AI & Data Processing
+- Machine Learning based classification
+- NLP-based analysis
+- AI voice processing
 
 ## Database
-
-- SQLite (MVP)
-
-## Maps
-
-- Leaflet
-- OpenStreetMap
-- OSRM
+- SQLite (Development)
+- Scalable database support planned
 
 ---
 
-# 🔄 Workflow
+# 📂 Project Structure
 
-Citizen Report
-
-⬇️
-
-Photo • Voice • Text
-
-⬇️
-
-AI Verification
-
-⬇️
-
-Severity Detection
-
-⬇️
-
-Duplicate & Fake Report Detection
-
-⬇️
-
-Rescue Priority Score
-
-⬇️
-
-Live Dashboard
-
-⬇️
-
-Nearest Rescue Team
-
-⬇️
-
-Emergency Dispatch
-
----
-
-# 📈 Market Opportunity
-
-ResQ Pulse AI is designed for:
-
-- National Disaster Management Authority (NDMA)
-- State Disaster Response Force (SDRF)
-- National Disaster Response Force (NDRF)
-- Fire Departments
-- Police Departments
-- Ambulance Services
-- Disaster Relief NGOs
-- Smart City Command Centers
-
----
-
-# 🚀 Future Roadmap
-
-Planned enhancements include:
-
-- Drone-based damage assessment
-- Satellite imagery analysis
-- Predictive disaster analytics
-- Government disaster management integration
-- Offline & SMS reporting
-- Cloud deployment
-
----
-
-# 🤝 Planned Partner Integrations
-
-These integrations are planned for the final hackathon submission.
-
-| Partner | Planned Usage |
-|---------|---------------|
-| Mem0 | Persistent AI memory for incident history |
-| Gnani AI | Multilingual speech & voice communication |
-| Keploy | Automated API testing |
-| Alchemyst AI | AI workflow orchestration |
-| Slashy | AI-assisted development |
-| Muesli | Advanced contextual reasoning |
-
----
-
-# 👥 Team
-
-## AI Alchemists
-
-**Team Leader**
-
-Pravesh Nirmal
-
-**Team Member**
-
-Adhith Raghunath Nair
-
----
-
-
+```
+ResQ-Pulse-AI
+│
+├── backend
+│   ├── ai
+│   ├── database
+│   ├── main.py
+│   ├── config.py
+│   └── requirements.txt
+│
+├── frontend
+│   ├── components
+│   ├── app
+│   ├── package.json
+│   └── tailwind.config.ts
+│
+└── README.md
 ```
 
 ---
 
-# ⚙️ Installation
+# ⚙️ Installation & Setup
 
-Clone the repository
+## 1. Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/resq-pulse-ai.git
+git clone https://github.com/pravesh-nl/ResQ-Pulse-AI.git
 ```
 
-Backend
+Move into project directory:
+
+```bash
+cd ResQ-Pulse-AI
+```
+
+---
+
+# Backend Setup
+
+Navigate to backend:
 
 ```bash
 cd backend
+```
 
+Create virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate environment:
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
 
+Run backend:
+
+```bash
 uvicorn main:app --reload
 ```
 
-Frontend
+Backend will run on:
 
-```bash
-cd frontend
-
-npm install
-
-npm run dev
+```
+http://127.0.0.1:8000
 ```
 
 ---
 
-# 🎯 Vision
+# Frontend Setup
 
-> Every verified report.
->
-> Every prioritized rescue.
->
-> Every second counts.
+Open another terminal.
+
+Navigate to frontend:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run application:
+
+```bash
+npm run dev
+```
+
+Frontend will run on:
+
+```
+http://localhost:3000
+```
+
+---
+
+# 🔑 Environment Variables
+
+Create a `.env` file inside backend:
+
+```
+API_KEY=your_api_key
+DATABASE_URL=your_database_url
+```
+
+Do not upload `.env` files to GitHub.
+
+---
+
+# 📊 Dashboard Modules
+
+### Incident Classification Matrix
+Analyzes emergency categories and displays incident distribution.
+
+### Severity Distribution Matrix
+Shows emergency priority levels and helps identify critical situations.
+
+### Emergency Reports
+Displays incoming emergency cases for monitoring and response.
+
+---
+
+# 🚀 Future Improvements
+
+- Real-time GPS location tracking
+- Live rescue team coordination
+- Integration with government emergency systems
+- AI-based disaster prediction
+- Mobile application
+- Cloud deployment
+- Advanced notification system
+
+---
+
+# 🎯 Use Cases
+
+- Natural disaster management
+- Accident reporting
+- Fire emergencies
+- Medical emergencies
+- Public safety monitoring
+- Disaster response coordination
+
+---
+
+# 👨‍💻 Contributors
+
+## Team ResQ Pulse AI
+
+**Developer:**  
+Pravesh Nirmal
 
 ---
 
 # 📄 License
 
-MIT License
+This project is developed for educational and innovation purposes.
